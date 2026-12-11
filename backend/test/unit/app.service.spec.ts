@@ -1,14 +1,14 @@
 import { describe, expect, it, beforeEach } from 'vitest'
-import { AppService } from '../../src/app.service.js'
+import { HealthService } from '../../src/health/health.service.js';
 
-describe('AppService', () => {
-    let service: AppService;
+describe('HealthService', () => {
+    let service: HealthService;
 
     beforeEach(() => {
-        service = new AppService();
+        service = new HealthService();
     })
 
-    describe('Health tests', () => {
+    describe('Health service tests', () => {
         it('Should return the expected health response', () => {
 
             // Expected val

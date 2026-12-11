@@ -1,24 +1,24 @@
 import { describe, expect, it, beforeEach, vi } from 'vitest'
-import { AppService } from '../../src/app.service.js'
+import { HealthService } from '../../src/health/health.service.js'
 import { Test, TestingModule } from '@nestjs/testing';
-import { AppController } from '../../src/app.controller.js';
+import { HealthController } from '../../src/health/health.controller.js';
 
-describe('Controller tests', () => {
-    let controller: AppController;
+describe('Health controller tests', () => {
+    let controller: HealthController;
     const mockService = { healthCheck: vi.fn() };
 
     beforeEach(async () => {
         vi.resetAllMocks();
         const module: TestingModule = await Test.createTestingModule({
-            controllers: [AppController],
+            controllers: [HealthController],
             providers: [
                 {
-                    provide: AppService,
+                    provide: HealthService,
                     useValue: mockService
                 }
             ]
         }).compile()
-        controller = module.get<AppController>(AppController);
+        controller = module.get<HealthController>(HealthController);
     });
 
     describe('Health controller tests', () => {
